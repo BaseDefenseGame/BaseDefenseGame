@@ -15,7 +15,6 @@ namespace Content.Client.UserInterface.Systems.Hotbar;
 public sealed class HotbarUIController : UIController
 {
     private InventoryUIController? _inventory;
-    //private HandsUIController? _hands;
     private StorageUIController? _storage;
 
     public override void Initialize()
@@ -31,10 +30,9 @@ public sealed class HotbarUIController : UIController
         ReloadHotbar();
     }
 
-    public void Setup(HandsContainer handsContainer)
+    public void Setup()
     {
         _inventory = UIManager.GetUIController<InventoryUIController>();
-        //_hands = UIManager.GetUIController<HandsUIController>();
         _storage = UIManager.GetUIController<StorageUIController>();
     }
 
@@ -54,7 +52,6 @@ public sealed class HotbarUIController : UIController
             }
         }
 
-        //_hands?.ReloadHands();
         _inventory?.ReloadSlots();
 
         //todo move this over to its own hellhole

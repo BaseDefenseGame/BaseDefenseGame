@@ -11,33 +11,8 @@ public sealed partial class HotbarGui : UIWidget
     public HotbarGui()
     {
         RobustXamlLoader.Load(this);
-        StatusPanelRight.SetSide(HandLocation.Right);
-        StatusPanelLeft.SetSide(HandLocation.Left);
         var hotbarController = UserInterfaceManager.GetUIController<HotbarUIController>();
-
-        hotbarController.Setup(HandContainer);
+        hotbarController.Setup();
         LayoutContainer.SetGrowVertical(this, LayoutContainer.GrowDirection.Begin);
-    }
-
-    public void UpdatePanelEntityLeft(EntityUid? entity, Hand? hand)
-    {
-        StatusPanelLeft.Update(entity, hand);
-    }
-
-    public void UpdatePanelEntityRight(EntityUid? entity, Hand? hand)
-    {
-        StatusPanelRight.Update(entity, hand);
-    }
-
-    public void SetHighlightHand(HandLocation? hand)
-    {
-        StatusPanelLeft.UpdateHighlight(hand is HandLocation.Left);
-        StatusPanelRight.UpdateHighlight(hand is HandLocation.Right);
-    }
-
-    public void UpdateStatusVisibility(bool left, bool right)
-    {
-        StatusPanelLeft.Visible = left;
-        StatusPanelRight.Visible = right;
     }
 }
