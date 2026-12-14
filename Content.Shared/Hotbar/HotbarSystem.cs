@@ -1,3 +1,4 @@
+using System.Linq;
 using Robust.Shared.Containers;
 using Robust.Shared.Utility;
 
@@ -50,11 +51,31 @@ public sealed partial class HotbarSystem : EntitySystem
         return _container.CanInsert(item, container);
     }
 
+    /// <summary>
+    /// Insert an item into a hotbar at a specific index.
+    /// </summary>
     public bool Insert(EntityUid owner, int index, EntityUid item)
     {
         if (GetContainer(owner, index) is not { } container)
             return false;
 
         return _container.Insert(item, container);
+    }
+
+    /// <summary>
+    /// Get the index of a hotbar slot from its container id.
+    /// </summary>
+    public int? GetIndexOfContainer(EntityUid owner, string containerId)
+    {
+        if (CompOrNull<HotbarComponent>(owner) is not { } hotbarComp)
+            return null;
+
+        for (int i = 0; i < hotbarComp.Slots.Count; i++)
+        {
+            if (hotbarComp.Slots[i] == containerId)
+                return i;
+        }
+
+        return null;
     }
 }

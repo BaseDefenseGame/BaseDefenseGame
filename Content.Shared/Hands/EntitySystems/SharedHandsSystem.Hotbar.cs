@@ -40,4 +40,18 @@ public abstract partial class SharedHandsSystem
 
         return null;
     }
+
+    public string? GetHandIdFromHotbar(Entity<HandsComponent> ent, string containerId)
+    {
+        if (Hotbar.GetIndexOfContainer(ent, containerId) is not { } index)
+            return null;
+
+        foreach (var pair in ent.Comp.HotbarIndices)
+        {
+            if (pair.Value == index)
+                return pair.Key;
+        }
+
+        return null;
+    }
 }

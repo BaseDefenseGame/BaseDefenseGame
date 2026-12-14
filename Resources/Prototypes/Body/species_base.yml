@@ -234,12 +234,12 @@
   - type: StunVisuals
   - type: Hotbar
     slots:
-    - Hotbar1
-    - Hotbar2
-    - Hotbar3
-    - Hotbar4
-    - Hotbar5
-    - Hotbar6
+    - hotbar1
+    - hotbar2
+    - hotbar3
+    - hotbar4
+    - hotbar5
+    - hotbar6
 
 - type: entity
   abstract: true

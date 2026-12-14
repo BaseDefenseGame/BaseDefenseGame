@@ -224,10 +224,13 @@ namespace Content.Client.Hands.Systems
         {
             base.HandleEntityInserted(uid, hands, args);
 
-            if (!hands.Hands.ContainsKey(args.Container.ID))
+            if (GetHandIdFromHotbar((uid, hands), args.Container.ID) is not { } handId)
                 return;
 
-            UpdateHandVisuals(uid, args.Entity, args.Container.ID);
+            if (!hands.Hands.ContainsKey(handId))
+                return;
+
+            UpdateHandVisuals(uid, args.Entity, handId);
             _stripSys.UpdateUi(uid);
 
             if (uid != _playerManager.LocalEntity)
@@ -243,10 +246,13 @@ namespace Content.Client.Hands.Systems
         {
             base.HandleEntityRemoved(uid, hands, args);
 
-            if (!hands.Hands.ContainsKey(args.Container.ID))
+            if (GetHandIdFromHotbar((uid, hands), args.Container.ID) is not { } handId)
                 return;
 
-            UpdateHandVisuals(uid, args.Entity, args.Container.ID);
+            if (!hands.Hands.ContainsKey(handId))
+                return;
+
+            UpdateHandVisuals(uid, args.Entity, handId);
             _stripSys.UpdateUi(uid);
 
             if (uid != _playerManager.LocalEntity)
