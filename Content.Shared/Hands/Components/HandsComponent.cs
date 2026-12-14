@@ -54,6 +54,13 @@ public sealed partial class HandsComponent : Component, IComponentDelta
     public List<string> SortedHands = new();
 
     /// <summary>
+    /// A mapping of hands to the hotbar index they currently represent.
+    /// If the hand isn't present as a key then the hand isn't selecting any hotbar index.
+    /// </summary>
+    [DataField]
+    public Dictionary<string, int> HotbarIndices = new();
+
+    /// <summary>
     /// If true, the items in the hands won't be affected by explosions.
     /// </summary>
     [DataField]

@@ -6,6 +6,7 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Cloning.Events;
 using Content.Shared.Hands.Components;
+using Content.Shared.Hotbar;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.VirtualItem;
@@ -22,13 +23,14 @@ public abstract partial class SharedHandsSystem
 {
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] protected SharedContainerSystem ContainerSystem = default!;
+    [Dependency] protected SharedContainerSystem Container = default!;
     [Dependency] private SharedInteractionSystem _interactionSystem = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] protected SharedTransformSystem TransformSystem = default!;
     [Dependency] private SharedVirtualItemSystem _virtualSystem = default!;
     [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] protected HotbarSystem Hotbar = default!;
 
     public event Action<Entity<HandsComponent>, string, HandLocation>? OnPlayerAddHand;
     public event Action<Entity<HandsComponent>, string>? OnPlayerRemoveHand;
@@ -45,7 +47,6 @@ public abstract partial class SharedHandsSystem
         InitializeRelay();
         InitializeEventListeners();
 
-        SubscribeLocalEvent<HandsComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<HandsComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<HandsComponent, CloningEvent>(OnClone);
 
@@ -67,16 +68,6 @@ public abstract partial class SharedHandsSystem
     {
         base.Shutdown();
         CommandBinds.Unregister<SharedHandsSystem>();
-    }
-
-    private void OnInit(Entity<HandsComponent> ent, ref ComponentInit args)
-    {
-        var container = EnsureComp<ContainerManagerComponent>(ent);
-        foreach (var id in ent.Comp.Hands.Keys)
-        {
-            var slot = ContainerSystem.EnsureContainer<ContainerSlot>(ent, id, container);
-            slot.OccludesLight = false;
-        }
     }
 
     private void OnMapInit(Entity<HandsComponent> ent, ref MapInitEvent args)
@@ -132,9 +123,6 @@ public abstract partial class SharedHandsSystem
         if (ent.Comp.Hands.ContainsKey(handName))
             return;
 
-        var container = ContainerSystem.EnsureContainer<ContainerSlot>(ent, handName);
-        container.OccludesLight = false;
-
         ent.Comp.Hands.Add(handName, hand);
         ent.Comp.SortedHands.Add(handName);
         // we use LINQ + ToList instead of the list sort because it's a stable sort vs the list sort
@@ -160,9 +148,6 @@ public abstract partial class SharedHandsSystem
         OnPlayerRemoveHand?.Invoke((ent, ent.Comp), handName);
 
         TryDrop(ent, handName, null, false);
-
-        if (ContainerSystem.TryGetContainer(ent, handName, out var container))
-            ContainerSystem.ShutdownContainer(container);
 
         if (!ent.Comp.Hands.Remove(handName))
             return;
@@ -676,10 +661,9 @@ public abstract partial class SharedHandsSystem
         if (handId == null || !ent.Comp.Hands.ContainsKey(handId))
             return false;
 
-        if (!ContainerSystem.TryGetContainer(ent, handId, out var container))
+        if (GetHotbarIndex((ent.Owner, ent.Comp), handId) is not { } index)
             return false;
-
-        held = container.ContainedEntities.FirstOrNull();
+        held = Hotbar.GetItem(ent, index);
 
         if (hideVirtualItems && HasComp<VirtualItemComponent>(held))
             held = null;

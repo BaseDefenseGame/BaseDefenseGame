@@ -74,13 +74,7 @@ public abstract partial class SharedHandsSystem
     /// </summary>
     public bool CanDropHeld(EntityUid uid, string handId, bool checkActionBlocker = true)
     {
-        if (!ContainerSystem.TryGetContainer(uid, handId, out var container))
-            return false;
-
-        if (container.ContainedEntities.FirstOrNull() is not {} held)
-            return false;
-
-        if (!ContainerSystem.CanRemove(held, container))
+        if (HandIsEmpty(uid, handId))
             return false;
 
         if (checkActionBlocker && !_actionBlocker.CanDrop(uid))
@@ -143,7 +137,7 @@ public abstract partial class SharedHandsSystem
             return true;
 
         var userXform = Transform(ent);
-        var isInContainer = ContainerSystem.IsEntityOrParentInContainer(ent, xform: userXform);
+        var isInContainer = Container.IsEntityOrParentInContainer(ent, xform: userXform);
 
         // if the user is in a container, drop the item inside the container
         if (isInContainer)
@@ -172,11 +166,11 @@ public abstract partial class SharedHandsSystem
         if (!CanDropHeld(ent, hand, checkActionBlocker))
             return false;
 
-        if (!ContainerSystem.CanInsert(entity, targetContainer))
+        if (!Container.CanInsert(entity, targetContainer))
             return false;
 
         DoDrop(ent, hand, false);
-        ContainerSystem.Insert(entity, targetContainer);
+        Container.Insert(entity, targetContainer);
         return true;
     }
 
@@ -233,18 +227,18 @@ public abstract partial class SharedHandsSystem
         if (!Resolve(ent, ref ent.Comp, false))
             return;
 
-        if (!ContainerSystem.TryGetContainer(ent, handId, out var container))
-            return;
-
         if (!TryGetHeldItem(ent, handId, out var entity))
             return;
 
         if (TerminatingOrDeleted(ent) || TerminatingOrDeleted(entity))
             return;
 
-        if (!ContainerSystem.Remove(entity.Value, container))
+        if (GetHotbarIndex((ent.Owner, ent.Comp), handId) is not { } index)
+            return;
+
+        if (!Hotbar.DumpItem(ent, index, entity.Value))
         {
-            Log.Error($"Failed to remove {ToPrettyString(entity)} from users hand container when dropping. User: {ToPrettyString(ent)}. Hand: {handId}.");
+            Log.Error($"Failed to remove {ToPrettyString(entity)} from users hotbar container when dropping. User: {ToPrettyString(ent)}. Hand: {handId}.");
             return;
         }
 

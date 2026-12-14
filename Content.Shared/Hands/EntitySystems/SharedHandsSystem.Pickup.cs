@@ -182,10 +182,7 @@ public abstract partial class SharedHandsSystem
         if (!Resolve(uid, ref handsComp, false))
             return false;
 
-        if (!ContainerSystem.TryGetContainer(uid, handId, out var handContainer))
-            return false;
-
-        if (handContainer.ContainedEntities.FirstOrNull() != null)
+        if (!HandIsEmpty(uid, handId))
             return false;
 
         // Huh, seems kinda weird that this system passes item comp around
@@ -204,9 +201,9 @@ public abstract partial class SharedHandsSystem
         if (!CheckWhitelists((uid, handsComp), handId, entity))
             return false;
 
-        if (ContainerSystem.TryGetContainingContainer((entity, null, null), out var container))
+        if (Container.TryGetContainingContainer((entity, null, null), out var container))
         {
-            if (!ContainerSystem.CanRemove(entity, container))
+            if (!Container.CanRemove(entity, container))
                 return false;
 
             if (_inventory.TryGetSlotEntity(uid, container.ID, out var slotEnt) &&
@@ -215,8 +212,11 @@ public abstract partial class SharedHandsSystem
                 return false;
         }
 
+        if (GetHotbarIndexOrNext((uid, handsComp), handId) is not { } index)
+            return false;
+
         // check can insert (including raising attempt events).
-        return ContainerSystem.CanInsert(entity, handContainer);
+        return Hotbar.CanInsert(uid, index, entity);
     }
 
     /// <summary>
@@ -239,7 +239,7 @@ public abstract partial class SharedHandsSystem
         {
             // TODO make this check upwards for any container, and parent to that.
             // Currently this just checks the direct parent, so items can still teleport through containers.
-            ContainerSystem.AttachParentToContainerOrGrid((entity, Transform(entity)));
+            Container.AttachParentToContainerOrGrid((entity, Transform(entity)));
 
             if (dropNear && uid.HasValue)
             {
@@ -278,13 +278,10 @@ public abstract partial class SharedHandsSystem
         if (!Resolve(uid, ref hands))
             return;
 
-        if (!ContainerSystem.TryGetContainer(uid, hand, out var handContainer))
+        if (GetHotbarIndexOrNext((uid, hands), hand) is not { } index)
             return;
 
-        if (handContainer.ContainedEntities.FirstOrNull() != null)
-            return;
-
-        if (!ContainerSystem.Insert(entity, handContainer))
+        if (!Hotbar.Insert(uid, index, entity))
         {
             Log.Error($"Failed to insert {ToPrettyString(entity)} into users hand container when picking up. User: {ToPrettyString(uid)}. Hand: {hand}.");
             return;

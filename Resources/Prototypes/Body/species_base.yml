@@ -232,6 +232,14 @@
   - type: FireVisuals
     alternateState: Standing
   - type: StunVisuals
+  - type: Hotbar
+    slots:
+    - Hotbar1
+    - Hotbar2
+    - Hotbar3
+    - Hotbar4
+    - Hotbar5
+    - Hotbar6
 
 - type: entity
   abstract: true

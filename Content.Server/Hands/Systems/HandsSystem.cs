@@ -136,7 +136,7 @@ namespace Content.Server.Hands.Systems
         /// </summary>
         public bool ThrowHeldItem(EntityUid player, EntityCoordinates coordinates, float minDistance = 0.1f)
         {
-            if (ContainerSystem.IsEntityInContainer(player) ||
+            if (Container.IsEntityInContainer(player) ||
                 !TryComp(player, out HandsComponent? hands) ||
                 !TryGetActiveItem((player, hands), out var throwEnt) ||
                 !_actionBlockerSystem.CanThrow(player, throwEnt.Value))
