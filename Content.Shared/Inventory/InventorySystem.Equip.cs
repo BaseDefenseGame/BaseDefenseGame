@@ -306,8 +306,8 @@ public abstract partial class InventorySystem
         var fittingInPocket = slotDefinition.SlotFlags.HasFlag(SlotFlags.POCKET) &&
                               item != null &&
                               _item.GetSizePrototype(item.Size) <= _item.GetSizePrototype(PocketableItemSize);
-        if (clothing == null && !fittingInPocket
-            || clothing != null && !clothing.Slots.HasFlag(slotDefinition.SlotFlags) && !fittingInPocket)
+        if (clothing == null && !fittingInPocket && !slotDefinition.IgnoreEquipmentRestrictions
+            || clothing != null && !clothing.Slots.HasFlag(slotDefinition.SlotFlags) && !fittingInPocket && !slotDefinition.IgnoreEquipmentRestrictions)
         {
             reason = "inventory-component-can-equip-does-not-fit";
             return false;

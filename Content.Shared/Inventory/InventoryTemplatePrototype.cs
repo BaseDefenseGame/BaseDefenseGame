@@ -23,6 +23,11 @@ public sealed partial class SlotDefinition
     /// </summary>
     [DataField] public string FullTextureName { get; private set; } = "SlotBackground";
     [DataField("slotFlags")] public SlotFlags SlotFlags { get; private set; } = SlotFlags.PREVENTEQUIP;
+
+    /// <summary>
+    /// This inventory slot ignores equipment restrictions and can store any item, even if it is not clothing and doesn't fit in pockets.
+    /// </summary>
+    [DataField] public bool IgnoreEquipmentRestrictions = false;
     [DataField("showInWindow")] public bool ShowInWindow { get; private set; } = true;
     [DataField("slotGroup")] public string SlotGroup { get; private set; } = "Default";
     [DataField("stripTime")] public TimeSpan StripTime { get; private set; } = TimeSpan.FromSeconds(4f);

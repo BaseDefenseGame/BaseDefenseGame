@@ -4,7 +4,7 @@
     - name: hotbar1
       slotTexture: pocket
       fullTextureName: template_small
-      slotFlags: ALL
+      ignoreEquipmentRestrictions: true
       slotGroup: MainHotbar
       stripTime: 3
       uiWindowPos: 0,0
@@ -13,7 +13,7 @@
     - name: hotbar2
       slotTexture: pocket
       fullTextureName: template_small
-      slotFlags: ALL
+      ignoreEquipmentRestrictions: true
       slotGroup: MainHotbar
       stripTime: 3
       uiWindowPos: 1,0
@@ -22,7 +22,7 @@
     - name: hotbar3
       slotTexture: pocket
       fullTextureName: template_small
-      slotFlags: ALL
+      ignoreEquipmentRestrictions: true
       slotGroup: MainHotbar
       stripTime: 3
       uiWindowPos: 0,2
@@ -31,7 +31,7 @@
     - name: hotbar4
       slotTexture: pocket
       fullTextureName: template_small
-      slotFlags: ALL
+      ignoreEquipmentRestrictions: true
       slotGroup: MainHotbar
       stripTime: 3
       uiWindowPos: 0,3
@@ -40,7 +40,7 @@
     - name: hotbar5
       slotTexture: pocket
       fullTextureName: template_small
-      slotFlags: ALL
+      ignoreEquipmentRestrictions: true
       slotGroup: MainHotbar
       stripTime: 3
       uiWindowPos: 0,4
@@ -49,7 +49,7 @@
     - name: hotbar6
       slotTexture: pocket
       fullTextureName: template_small
-      slotFlags: ALL
+      ignoreEquipmentRestrictions: true
       slotGroup: MainHotbar
       stripTime: 3
       uiWindowPos: 0,5
