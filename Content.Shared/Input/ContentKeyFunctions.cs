@@ -81,6 +81,13 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction ShuttleRotateRight = "ShuttleRotateRight";
         public static readonly BoundKeyFunction ShuttleBrake = "ShuttleBrake";
 
+        public static readonly BoundKeyFunction InventoryHotbar1 = "InventoryHotbar1";
+        public static readonly BoundKeyFunction InventoryHotbar2 = "InventoryHotbar2";
+        public static readonly BoundKeyFunction InventoryHotbar3 = "InventoryHotbar3";
+        public static readonly BoundKeyFunction InventoryHotbar4 = "InventoryHotbar4";
+        public static readonly BoundKeyFunction InventoryHotbar5 = "InventoryHotbar5";
+        public static readonly BoundKeyFunction InventoryHotbar6 = "InventoryHotbar6";
+
         public static readonly BoundKeyFunction Hotbar0 = "Hotbar0";
         public static readonly BoundKeyFunction Hotbar1 = "Hotbar1";
         public static readonly BoundKeyFunction Hotbar2 = "Hotbar2";

@@ -248,6 +248,14 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.TakeScreenshotNoUI);
             AddButton(ContentKeyFunctions.ToggleFullscreen);
 
+            AddHeader("ui-options-header-inventory-hotbar");
+            AddButton(ContentKeyFunctions.InventoryHotbar1);
+            AddButton(ContentKeyFunctions.InventoryHotbar2);
+            AddButton(ContentKeyFunctions.InventoryHotbar3);
+            AddButton(ContentKeyFunctions.InventoryHotbar4);
+            AddButton(ContentKeyFunctions.InventoryHotbar5);
+            AddButton(ContentKeyFunctions.InventoryHotbar6);
+
             AddHeader("ui-options-header-hotbar");
             foreach (var boundKey in ContentKeyFunctions.GetHotbarBoundKeys())
             {

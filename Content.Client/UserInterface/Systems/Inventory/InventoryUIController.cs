@@ -4,6 +4,7 @@ using Content.Client.Gameplay;
 using Content.Client.Hands.Systems;
 using Content.Client.Inventory;
 using Content.Client.Storage.Systems;
+using Content.Client.Store.Ui;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Client.UserInterface.Systems.Inventory.Controls;
@@ -11,6 +12,7 @@ using Content.Client.UserInterface.Systems.Inventory.Widgets;
 using Content.Client.UserInterface.Systems.Inventory.Windows;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.Components;
+using Content.Shared.Hotbar;
 using Content.Shared.Input;
 using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Storage;
@@ -27,13 +29,14 @@ using static Content.Client.Inventory.ClientInventorySystem;
 namespace Content.Client.UserInterface.Systems.Inventory;
 
 public sealed partial class InventoryUIController : UIController, IOnStateEntered<GameplayState>, IOnStateExited<GameplayState>,
-    IOnSystemChanged<ClientInventorySystem>, IOnSystemChanged<HandsSystem>
+    IOnSystemChanged<ClientInventorySystem>, IOnSystemChanged<HandsSystem>, IOnSystemChanged<HotbarSystem>
 {
     [Dependency] private IEntityManager _entities = default!;
 
     [UISystemDependency] private readonly ClientInventorySystem _inventorySystem = default!;
     [UISystemDependency] private readonly HandsSystem _handsSystem = default!;
     [UISystemDependency] private readonly SpriteSystem _sprite = default!;
+    [UISystemDependency] private HotbarSystem _hotbar = default!;
 
     private EntityUid? _playerUid;
     private InventorySlotsComponent? _playerInventory;
@@ -268,6 +271,25 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
         _inventorySystem.OnLinkInventorySlots -= LoadSlots;
         _inventorySystem.OnUnlinkInventory -= UnloadSlots;
         _inventorySystem.OnSpriteUpdate -= SpriteUpdated;
+    }
+
+    public void OnSystemLoaded(HotbarSystem system)
+    {
+        _hotbar.SlotSelected += OnSlotSelected;
+    }
+
+    public void OnSystemUnloaded(HotbarSystem system)
+    {
+        _hotbar.SlotSelected -= OnSlotSelected;
+    }
+
+    private void OnSlotSelected(string? maybeSlot)
+    {
+        foreach (var control in _slotGroups["MainHotbar"].Children)
+            ((SlotControl)control).Highlight = false;
+
+        if (maybeSlot is { } slot)
+            _slotGroups["MainHotbar"].GetButton(slot)?.Highlight = true;
     }
 
     private void ItemPressed(GUIBoundKeyEventArgs args, SlotControl control)

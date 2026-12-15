@@ -54,6 +54,14 @@ namespace Content.Client.Input
             // actions should be common (for ghosts, mobs, etc)
             common.AddFunction(ContentKeyFunctions.OpenActionsMenu);
 
+            // inventory hotbar
+            common.AddFunction(ContentKeyFunctions.InventoryHotbar1);
+            common.AddFunction(ContentKeyFunctions.InventoryHotbar2);
+            common.AddFunction(ContentKeyFunctions.InventoryHotbar3);
+            common.AddFunction(ContentKeyFunctions.InventoryHotbar4);
+            common.AddFunction(ContentKeyFunctions.InventoryHotbar5);
+            common.AddFunction(ContentKeyFunctions.InventoryHotbar6);
+
             foreach (var boundKey in ContentKeyFunctions.GetHotbarBoundKeys())
             {
                 common.AddFunction(boundKey);

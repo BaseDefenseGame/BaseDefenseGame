@@ -547,6 +547,24 @@ binds:
 - function: OpenAbilitiesMenu
   type: State
   key: K
+- function: InventoryHotbar1
+  type: State
+  key: Num1
+- function: InventoryHotbar2
+  type: State
+  key: Num2
+- function: InventoryHotbar3
+  type: State
+  key: Num3
+- function: InventoryHotbar4
+  type: State
+  key: Num4
+- function: InventoryHotbar5
+  type: State
+  key: Num5
+- function: InventoryHotbar6
+  type: State
+  key: Num6
 - function: Hotbar0
   type: State
   key: Num0

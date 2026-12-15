@@ -6,6 +6,7 @@ namespace Content.Shared.Hotbar;
 
 public sealed partial class HotbarSystem : EntitySystem
 {
+    public Action<string?>? SlotSelected;
     [Dependency] private SharedContainerSystem _container = default!;
 
     private BaseContainer? GetContainer(EntityUid owner, int index)
@@ -77,5 +78,20 @@ public sealed partial class HotbarSystem : EntitySystem
         }
 
         return null;
+    }
+
+    public void IndexSelected(EntityUid owner, int? maybeIndex)
+    {
+        if (maybeIndex is not { } index)
+        {
+            SlotSelected?.Invoke(null);
+            return;
+        }
+
+        if (CompOrNull<HotbarComponent>(owner) is not { } hotbarComp)
+            return;
+        if (!hotbarComp.Slots.TryGetValue(index, out var containerId))
+            return;
+        SlotSelected?.Invoke(containerId);
     }
 }
