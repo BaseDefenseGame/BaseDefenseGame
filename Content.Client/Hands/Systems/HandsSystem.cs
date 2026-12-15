@@ -64,6 +64,16 @@ namespace Content.Client.Hands.Systems
                 return;
             }
 
+            if (args.Current is HandsComponentHotbarIndiciesDeltaState hotbarIndiciesState)
+            {
+                ent.Comp.HotbarIndices = hotbarIndiciesState.HotbarIndicies;
+                foreach (var pair in ent.Comp.HotbarIndices)
+                {
+                    Hotbar.IndexSelected(ent, pair.Value);
+                }
+                return;
+            }
+
             if (args.Current is not HandsComponentState state)
                 return;
 
@@ -82,6 +92,11 @@ namespace Content.Client.Hands.Systems
             ent.Comp.SortedHands = new(state.SortedHands);
 
             SetActiveHand(ent.AsNullable(), state.ActiveHandId);
+            ent.Comp.HotbarIndices = state.HotbarIndicies;
+            foreach (var pair in ent.Comp.HotbarIndices)
+            {
+                Hotbar.IndexSelected(ent, pair.Value);
+            }
 
             ent.Comp.ShowInHands = state.ShowInHands;
             ent.Comp.HandDisplacement = state.HandDisplacement;

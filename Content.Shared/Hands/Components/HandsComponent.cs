@@ -185,6 +185,7 @@ public sealed class HandsComponentState(
     string? activeHandId,
     Dictionary<string, Hand> hands,
     List<string> sortedHands,
+    Dictionary<string, int> hotbarIndicies,
     bool showInHands,
     DisplacementData? handDisplacement,
     DisplacementData? leftHandDisplacement,
@@ -194,6 +195,7 @@ public sealed class HandsComponentState(
     public string? ActiveHandId = activeHandId;
     public readonly Dictionary<string, Hand> Hands = new(hands);
     public readonly List<string> SortedHands = new(sortedHands);
+    public Dictionary<string, int> HotbarIndicies = new(hotbarIndicies);
     public readonly bool ShowInHands = showInHands;
     public readonly DisplacementData? HandDisplacement = handDisplacement == null ? null : new(handDisplacement);
     public readonly DisplacementData? LeftHandDisplacement = leftHandDisplacement == null ? null : new(leftHandDisplacement);
@@ -221,6 +223,7 @@ public sealed class HandsComponentActiveHandDeltaState(string? activeHandId) : I
             fullState.ActiveHandId,
             fullState.Hands,
             fullState.SortedHands,
+            fullState.HotbarIndicies,
             fullState.ShowInHands,
             fullState.HandDisplacement,
             fullState.LeftHandDisplacement,
@@ -230,6 +233,33 @@ public sealed class HandsComponentActiveHandDeltaState(string? activeHandId) : I
             ActiveHandId = fullState.ActiveHandId,
         };
         return newState;
+    }
+}
+
+public sealed class HandsComponentHotbarIndiciesDeltaState(Dictionary<string, int> hotbarIndicies) : IComponentDeltaState<HandsComponentState>
+{
+    public Dictionary<string, int> HotbarIndicies = hotbarIndicies;
+
+    public void ApplyToFullState(HandsComponentState fullState)
+    {
+        fullState.HotbarIndicies = HotbarIndicies;
+    }
+
+    public HandsComponentState CreateNewFullState(HandsComponentState fullState)
+    {
+        return new HandsComponentState(
+            fullState.ActiveHandId,
+            fullState.Hands,
+            fullState.SortedHands,
+            fullState.HotbarIndicies,
+            fullState.ShowInHands,
+            fullState.HandDisplacement,
+            fullState.LeftHandDisplacement,
+            fullState.RightHandDisplacement,
+            fullState.CanBeStripped)
+        {
+            HotbarIndicies = HotbarIndicies
+        };
     }
 }
 

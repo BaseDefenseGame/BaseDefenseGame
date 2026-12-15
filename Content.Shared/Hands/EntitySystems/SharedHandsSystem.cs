@@ -34,6 +34,7 @@ public abstract partial class SharedHandsSystem
     public event Action<Entity<HandsComponent>, string>? OnPlayerRemoveHand;
     protected event Action<Entity<HandsComponent>?>? OnHandSetActive;
     protected byte ActiveHandIdIndex;
+    protected byte HotbarIndiciesIndex;
 
     public override void Initialize()
     {
@@ -54,6 +55,7 @@ public abstract partial class SharedHandsSystem
             nameof(HandsComponent.ActiveHandId),
             nameof(HandsComponent.Hands),
             nameof(HandsComponent.SortedHands),
+            nameof(HandsComponent.HotbarIndices),
             nameof(HandsComponent.ShowInHands),
             nameof(HandsComponent.HandDisplacement),
             nameof(HandsComponent.LeftHandDisplacement),
@@ -61,6 +63,7 @@ public abstract partial class SharedHandsSystem
             nameof(HandsComponent.CanBeStripped));
 
         ActiveHandIdIndex = 0; // Corresponds to HandsComponentActiveHandDeltaState
+        HotbarIndiciesIndex = 3; // Corresponds to HandsComponentHotbarIndiciesDeltaState
     }
 
     public override void Shutdown()

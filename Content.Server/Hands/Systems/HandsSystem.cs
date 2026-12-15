@@ -77,6 +77,11 @@ namespace Content.Server.Hands.Systems
                     args.State = new HandsComponentActiveHandDeltaState(hands.ActiveHandId);
                     return;
                 }
+                else if (aspects == HotbarIndiciesIndex)
+                {
+                    args.State = new HandsComponentHotbarIndiciesDeltaState(hands.HotbarIndices);
+                    return;
+                }
             }
 
             // Get full state.
@@ -84,6 +89,7 @@ namespace Content.Server.Hands.Systems
                 hands.ActiveHandId,
                 hands.Hands,
                 hands.SortedHands,
+                hands.HotbarIndices,
                 hands.ShowInHands,
                 hands.HandDisplacement,
                 hands.LeftHandDisplacement,
