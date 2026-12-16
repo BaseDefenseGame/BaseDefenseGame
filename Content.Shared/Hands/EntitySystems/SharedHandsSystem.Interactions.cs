@@ -30,8 +30,8 @@ public abstract partial class SharedHandsSystem : EntitySystem
         CommandBinds.Builder
             .Bind(ContentKeyFunctions.UseItemInHand, InputCmdHandler.FromDelegate(HandleUseItem, handle: false, outsidePrediction: false))
             .Bind(ContentKeyFunctions.AltUseItemInHand, InputCmdHandler.FromDelegate(HandleAltUseInHand, handle: false, outsidePrediction: false))
-            .Bind(ContentKeyFunctions.SwapHands, InputCmdHandler.FromDelegate(SwapHandsPressed, handle: false, outsidePrediction: false))
-            .Bind(ContentKeyFunctions.SwapHandsReverse, InputCmdHandler.FromDelegate(SwapHandsReversePressed, handle: false, outsidePrediction: false))
+            // .Bind(ContentKeyFunctions.SwapHands, InputCmdHandler.FromDelegate(SwapHandsPressed, handle: false, outsidePrediction: false))
+            // .Bind(ContentKeyFunctions.SwapHandsReverse, InputCmdHandler.FromDelegate(SwapHandsReversePressed, handle: false, outsidePrediction: false))
             .Bind(ContentKeyFunctions.Drop, new PointerInputCmdHandler(DropPressed))
             .Register<SharedHandsSystem>();
     }
@@ -79,21 +79,21 @@ public abstract partial class SharedHandsSystem : EntitySystem
             TryUseItemInHand(args.SenderSession.AttachedEntity.Value, true, handName: msg.HandName);
     }
 
-    private void SwapHandsPressed(ICommonSession? session)
-    {
-        if (session?.AttachedEntity is not { } player)
-            return;
+    // private void SwapHandsPressed(ICommonSession? session)
+    // {
+    //     if (session?.AttachedEntity is not { } player)
+    //         return;
 
-        SwapHands(player, true, false);
-    }
+    //     SwapHands(player, true, false);
+    // }
 
-    private void SwapHandsReversePressed(ICommonSession? session)
-    {
-        if (session?.AttachedEntity is not { } player)
-            return;
+    // private void SwapHandsReversePressed(ICommonSession? session)
+    // {
+    //     if (session?.AttachedEntity is not { } player)
+    //         return;
 
-        SwapHands(player, true, true);
-    }
+    //     SwapHands(player, true, true);
+    // }
 
     private bool DropPressed(ICommonSession? session, EntityCoordinates coords, EntityUid netEntity)
     {

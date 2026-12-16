@@ -220,6 +220,14 @@ namespace Content.Client.Hands.Systems
 
         #region visuals
 
+        public override bool SetActiveHand(Entity<HandsComponent?> ent, string? handId)
+        {
+            if (!base.SetActiveHand(ent, handId))
+                return false;
+            UpdateAllHandVisuals(ent);
+            return true;
+        }
+
         protected override void HandleEntityInserted(EntityUid uid, HandsComponent hands, EntInsertedIntoContainerMessage args)
         {
             base.HandleEntityInserted(uid, hands, args);
@@ -270,6 +278,10 @@ namespace Content.Client.Hands.Systems
 
                 UpdateHandVisuals(ent, held.Value, handId);
             }
+
+            // update active hand again incase empty hand on the same side overwrites it
+            if (GetActiveHand(ent) is { } handId2 && TryGetActiveItem(ent, out var held2))
+                UpdateHandVisuals(ent, held2.Value, handId2);
         }
 
         /// <summary>
@@ -309,7 +321,7 @@ namespace Content.Client.Hands.Systems
                 handComp.RevealedLayers[hand.Value.Location] = revealedLayers;
             }
 
-            if (HandIsEmpty((ent, handComp), handId))
+            if (HandIsEmpty((ent, handComp), handId) || GetActiveHand((ent, handComp)) != handId)
             {
                 // the held item was removed.
                 RaiseLocalEvent(held, new HeldVisualsUpdatedEvent(ent, revealedLayers), true);

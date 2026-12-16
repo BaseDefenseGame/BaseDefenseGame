@@ -534,7 +534,7 @@ public abstract partial class SharedHandsSystem
     /// </summary>
     /// <returns>True if the active hand was set to a NEW value. Setting it to the same value returns false and does
     /// not trigger interactions.</returns>
-    public bool SetActiveHand(Entity<HandsComponent?> ent, string? handId)
+    public virtual bool SetActiveHand(Entity<HandsComponent?> ent, string? handId)
     {
         if (!Resolve(ent, ref ent.Comp))
             return false;

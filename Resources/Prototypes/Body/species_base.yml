@@ -13,7 +13,6 @@
   - MobDamageable
   - MobPolymorphable
   - StripableInventoryBase
-  - BaseSpeciesAppearance
   id: BaseSpeciesMobNoCrawl
   save: false
   components:

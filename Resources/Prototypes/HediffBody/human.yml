@@ -1,0 +1,26 @@
+- type: entity
+  parent: BaseSpeciesMobOrganic
+  id: HBMobHuman
+  name: Human
+  components:
+  - type: Hands
+    startingHands:
+      hotbar1:
+        location: Left
+      hotbar2:
+        location: Left
+      hotbar3:
+        location: Left
+      hotbar4:
+        location: Left
+      hotbar5:
+        location: Left
+      hotbar6:
+        location: Left
+  - type: ComplexInteraction
+  - type: ContainerContainer
+  - type: Appearance
+  - type: UserInterface
+    interfaces:
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface

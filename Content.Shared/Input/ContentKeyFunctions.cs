@@ -38,8 +38,14 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction OpenBackpack = "OpenBackpack";
         public static readonly BoundKeyFunction OpenBelt = "OpenBelt";
         public static readonly BoundKeyFunction OpenAHelp = "OpenAHelp";
-        public static readonly BoundKeyFunction SwapHands = "SwapHands";
-        public static readonly BoundKeyFunction SwapHandsReverse = "SwapHandsReverse";
+        // public static readonly BoundKeyFunction SwapHands = "SwapHands";
+        // public static readonly BoundKeyFunction SwapHandsReverse = "SwapHandsReverse";
+        public static readonly BoundKeyFunction SelectHotbar1 = "SelectHotbar1";
+        public static readonly BoundKeyFunction SelectHotbar2 = "SelectHotbar2";
+        public static readonly BoundKeyFunction SelectHotbar3 = "SelectHotbar3";
+        public static readonly BoundKeyFunction SelectHotbar4 = "SelectHotbar4";
+        public static readonly BoundKeyFunction SelectHotbar5 = "SelectHotbar5";
+        public static readonly BoundKeyFunction SelectHotbar6 = "SelectHotbar6";
         public static readonly BoundKeyFunction MoveStoredItem = "MoveStoredItem";
         public static readonly BoundKeyFunction RotateStoredItem = "RotateStoredItem";
         public static readonly BoundKeyFunction SaveItemLocation = "SaveItemLocation";

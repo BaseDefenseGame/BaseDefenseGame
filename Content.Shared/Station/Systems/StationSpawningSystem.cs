@@ -362,8 +362,8 @@ public sealed partial class StationSpawningSystem : EntitySystem
 
         if (profile != null)
         {
-            _visualBody.ApplyProfileTo(entity.Value, profile);
-            _humanoidProfile.ApplyProfileTo(entity.Value, profile);
+            //_visualBody.ApplyProfileTo(entity.Value, profile);
+            //_humanoidProfile.ApplyProfileTo(entity.Value, profile);
             _metadata.SetEntityName(entity.Value, profile.Name);
 
             if (profile.FlavorText != "" && _configurationManager.GetCVar(CCVars.FlavorText))
