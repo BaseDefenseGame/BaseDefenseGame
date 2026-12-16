@@ -547,22 +547,22 @@ binds:
 - function: OpenAbilitiesMenu
   type: State
   key: K
-- function: SwapHotbar1
+- function: SelectHotbar1
   type: State
   key: Num1
-- function: SwapHotbar2
+- function: SelectHotbar2
   type: State
   key: Num2
-- function: SwapHotbar3
+- function: SelectHotbar3
   type: State
   key: Num3
-- function: SwapHotbar4
+- function: SelectHotbar4
   type: State
   key: Num4
-- function: SwapHotbar5
+- function: SelectHotbar5
   type: State
   key: Num5
-- function: SwapHotbar6
+- function: SelectHotbar6
   type: State
   key: Num6
 - function: Hotbar0

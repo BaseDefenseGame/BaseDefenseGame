@@ -12,17 +12,17 @@ public sealed partial class ClientHotbarSystem : HotbarSystem
         base.Initialize();
 
         CommandBinds.Builder
-            .Bind(ContentKeyFunctions.SwapHotbar1, InputCmdHandler.FromDelegate(_ => SwapHotbar("hotbar1")))
-            .Bind(ContentKeyFunctions.SwapHotbar2, InputCmdHandler.FromDelegate(_ => SwapHotbar("hotbar2")))
-            .Bind(ContentKeyFunctions.SwapHotbar3, InputCmdHandler.FromDelegate(_ => SwapHotbar("hotbar3")))
-            .Bind(ContentKeyFunctions.SwapHotbar4, InputCmdHandler.FromDelegate(_ => SwapHotbar("hotbar4")))
-            .Bind(ContentKeyFunctions.SwapHotbar5, InputCmdHandler.FromDelegate(_ => SwapHotbar("hotbar5")))
-            .Bind(ContentKeyFunctions.SwapHotbar6, InputCmdHandler.FromDelegate(_ => SwapHotbar("hotbar6")))
+            .Bind(ContentKeyFunctions.SelectHotbar1, InputCmdHandler.FromDelegate(_ => SelectHotbar("hotbar1")))
+            .Bind(ContentKeyFunctions.SelectHotbar2, InputCmdHandler.FromDelegate(_ => SelectHotbar("hotbar2")))
+            .Bind(ContentKeyFunctions.SelectHotbar3, InputCmdHandler.FromDelegate(_ => SelectHotbar("hotbar3")))
+            .Bind(ContentKeyFunctions.SelectHotbar4, InputCmdHandler.FromDelegate(_ => SelectHotbar("hotbar4")))
+            .Bind(ContentKeyFunctions.SelectHotbar5, InputCmdHandler.FromDelegate(_ => SelectHotbar("hotbar5")))
+            .Bind(ContentKeyFunctions.SelectHotbar6, InputCmdHandler.FromDelegate(_ => SelectHotbar("hotbar6")))
             .Register<ClientHotbarSystem>();
     }
 
-    private void SwapHotbar(string containerId)
+    private void SelectHotbar(string handId)
     {
-        RaisePredictiveEvent(new SwapHotbarMessage(containerId));
+        RaisePredictiveEvent(new SelectHotbarMessage(handId));
     }
 }
