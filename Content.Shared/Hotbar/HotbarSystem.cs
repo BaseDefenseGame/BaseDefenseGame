@@ -26,5 +26,5 @@ public abstract partial class HotbarSystem : EntitySystem
 [Serializable, NetSerializable]
 public sealed partial class SelectHotbarMessage(string handId) : EntityEventArgs
 {
-    public string HandId = HandId;
+    public string HandId = handId;
 }
