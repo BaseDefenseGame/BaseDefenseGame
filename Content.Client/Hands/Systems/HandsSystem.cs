@@ -224,12 +224,7 @@ namespace Content.Client.Hands.Systems
         {
             if (!base.SetActiveHand(ent, handId))
                 return false;
-            // update all hands incase they swap from a left hand to right hand
             UpdateAllHandVisuals(ent);
-            // specifically update active hand afterwards incase they swap from a left hand to a left hand
-            // because if we have two left hands, one has an item and the second doesn't, the left hand will be rendered empty
-            if (TryGetActiveItem(ent, out var held) && handId is not null)
-                UpdateHandVisuals(ent, held.Value, handId);
             return true;
         }
 
@@ -283,6 +278,10 @@ namespace Content.Client.Hands.Systems
 
                 UpdateHandVisuals(ent, held.Value, handId);
             }
+
+            // update active hand again incase empty hand on the same side overwrites it
+            if (GetActiveHand(ent) is { } handId2 && TryGetActiveItem(ent, out var held2))
+                UpdateHandVisuals(ent, held2.Value, handId2);
         }
 
         /// <summary>
