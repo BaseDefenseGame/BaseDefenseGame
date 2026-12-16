@@ -196,10 +196,10 @@ namespace Content.Client.Inventory
             return true;
         }
 
-        public void UIInventoryActivate(string slot)
-        {
-            RaisePredictiveEvent(new UseSlotNetworkMessage(slot));
-        }
+        // public void UIInventoryActivate(string slot)
+        // {
+        //     RaisePredictiveEvent(new UseSlotNetworkMessage(slot));
+        // }
 
         public void UIInventoryStorageActivate(string slot)
         {
