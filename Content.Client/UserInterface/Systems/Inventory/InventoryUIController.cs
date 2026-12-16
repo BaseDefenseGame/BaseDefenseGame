@@ -274,12 +274,12 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
     {
         var slot = control.SlotName;
 
-        // if (args.Function == EngineKeyFunctions.UIClick)
-        // {
-        //     _inventorySystem.UIInventoryActivate(control.SlotName);
-        //     args.Handle();
-        //     return;
-        // }
+        if (args.Function == EngineKeyFunctions.UIClick)
+        {
+            _inventorySystem.UIInventoryActivate(control.SlotName);
+            args.Handle();
+            return;
+        }
 
         if (_playerInventory == null || _playerUid == null)
         {

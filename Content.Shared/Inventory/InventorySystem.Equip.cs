@@ -43,7 +43,7 @@ public abstract partial class InventorySystem
         SubscribeLocalEvent<InventoryComponent, EntInsertedIntoContainerMessage>(OnEntInserted);
         SubscribeLocalEvent<InventoryComponent, EntRemovedFromContainerMessage>(OnEntRemoved);
 
-        // SubscribeAllEvent<UseSlotNetworkMessage>(OnUseSlot);
+        SubscribeAllEvent<UseSlotNetworkMessage>(OnUseSlot);
 
         SubscribeLocalEvent<InventoryComponent, BeingGibbedEvent>(OnBeingGibbed);
     }
@@ -76,53 +76,53 @@ public abstract partial class InventorySystem
     ///     Will attempt to equip or unequip an item to/from the clicked slot. If the user clicked on an occupied slot
     ///     with some entity, will instead attempt to interact with this entity.
     /// </summary>
-    // private void OnUseSlot(UseSlotNetworkMessage ev, EntitySessionEventArgs eventArgs)
-    // {
-    //     if (eventArgs.SenderSession.AttachedEntity is not { Valid: true } actor)
-    //         return;
+    private void OnUseSlot(UseSlotNetworkMessage ev, EntitySessionEventArgs eventArgs)
+    {
+        if (eventArgs.SenderSession.AttachedEntity is not { Valid: true } actor)
+            return;
 
-    //     if (!TryComp(actor, out InventoryComponent? inventory) || !TryComp<HandsComponent>(actor, out var hands))
-    //         return;
+        if (!TryComp(actor, out InventoryComponent? inventory) || !TryComp<HandsComponent>(actor, out var hands))
+            return;
 
-    //     var held = _handsSystem.GetActiveItem((actor, hands));
-    //     TryGetSlotEntity(actor, ev.Slot, out var itemUid, inventory);
+        var held = _handsSystem.GetActiveItem((actor, hands));
+        TryGetSlotEntity(actor, ev.Slot, out var itemUid, inventory);
 
-    //     // attempt to perform some interaction
-    //     if (held != null && itemUid != null)
-    //     {
-    //         _interactionSystem.InteractUsing(actor, held.Value, itemUid.Value,
-    //             Transform(itemUid.Value).Coordinates);
-    //         return;
-    //     }
+        // attempt to perform some interaction
+        if (held != null && itemUid != null)
+        {
+            _interactionSystem.InteractUsing(actor, held.Value, itemUid.Value,
+                Transform(itemUid.Value).Coordinates);
+            return;
+        }
 
-    //     // unequip the item.
-    //     if (itemUid != null)
-    //     {
-    //         if (!TryUnequip(actor, ev.Slot, out var item, predicted: true, inventory: inventory, checkDoafter: true, triggerHandContact: true))
-    //             return;
+        // unequip the item.
+        if (itemUid != null)
+        {
+            if (!TryUnequip(actor, ev.Slot, out var item, predicted: true, inventory: inventory, checkDoafter: true, triggerHandContact: true))
+                return;
 
-    //         _handsSystem.PickupOrDrop(actor, item.Value);
-    //         return;
-    //     }
+            _handsSystem.PickupOrDrop(actor, item.Value);
+            return;
+        }
 
-    //     // finally, just try to equip the held item.
-    //     if (held == null)
-    //         return;
+        // finally, just try to equip the held item.
+        if (held == null)
+            return;
 
-    //     // before we drop the item, check that it can be equipped in the first place.
-    //     if (!CanEquip(actor, held.Value, ev.Slot, out var reason))
-    //     {
-    //         _popup.PopupCursor(Loc.GetString(reason), actor);
-    //         return;
-    //     }
+        // before we drop the item, check that it can be equipped in the first place.
+        if (!CanEquip(actor, held.Value, ev.Slot, out var reason))
+        {
+            _popup.PopupCursor(Loc.GetString(reason), actor);
+            return;
+        }
 
-    //     if (!_handsSystem.CanDropHeld(actor, hands.ActiveHandId!, checkActionBlocker: false))
-    //         return;
+        if (!_handsSystem.CanDropHeld(actor, hands.ActiveHandId!, checkActionBlocker: false))
+            return;
 
-    //     RaiseLocalEvent(held.Value, new HandDeselectedEvent(actor));
+        RaiseLocalEvent(held.Value, new HandDeselectedEvent(actor));
 
-    //     TryEquip(actor, actor, held.Value, ev.Slot, predicted: true, inventory: inventory, force: true, checkDoafter: true, triggerHandContact: true);
-    // }
+        TryEquip(actor, actor, held.Value, ev.Slot, predicted: true, inventory: inventory, force: true, checkDoafter: true, triggerHandContact: true);
+    }
 
     public bool TryEquip(EntityUid uid, EntityUid itemUid, string slot, bool silent = false, bool force = false, bool predicted = false,
         InventoryComponent? inventory = null, ClothingComponent? clothing = null, bool checkDoafter = false, bool triggerHandContact = false) =>
