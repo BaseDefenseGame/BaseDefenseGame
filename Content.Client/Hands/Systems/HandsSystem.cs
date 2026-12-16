@@ -220,6 +220,19 @@ namespace Content.Client.Hands.Systems
 
         #region visuals
 
+        public override bool SetActiveHand(Entity<HandsComponent?> ent, string? handId)
+        {
+            if (!base.SetActiveHand(ent, handId))
+                return false;
+            // update all hands incase they swap from a left hand to right hand
+            UpdateAllHandVisuals(ent);
+            // specifically update active hand afterwards incase they swap from a left hand to a left hand
+            // because if we have two left hands, one has an item and the second doesn't, the left hand will be rendered empty
+            if (TryGetActiveItem(ent, out var held) && handId is not null)
+                UpdateHandVisuals(ent, held.Value, handId);
+            return true;
+        }
+
         protected override void HandleEntityInserted(EntityUid uid, HandsComponent hands, EntInsertedIntoContainerMessage args)
         {
             base.HandleEntityInserted(uid, hands, args);
@@ -309,7 +322,7 @@ namespace Content.Client.Hands.Systems
                 handComp.RevealedLayers[hand.Value.Location] = revealedLayers;
             }
 
-            if (HandIsEmpty((ent, handComp), handId))
+            if (HandIsEmpty((ent, handComp), handId) || GetActiveHand((ent, handComp)) != handId)
             {
                 // the held item was removed.
                 RaiseLocalEvent(held, new HeldVisualsUpdatedEvent(ent, revealedLayers), true);
