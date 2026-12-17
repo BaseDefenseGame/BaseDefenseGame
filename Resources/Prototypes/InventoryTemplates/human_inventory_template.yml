@@ -1,3 +1,19 @@
 - type: inventoryTemplate
   id: human
-  slots: []
+  slots:
+  - name: jumpsuit
+    slotTexture: uniform
+    slotFlags: INNERCLOTHING
+    slotGroup: MainHotbar
+    stripTime: 6
+    uiWindowPos: 0,0
+    strippingWindowPos: 0,0
+    displayName: Clothing
+  - name: outerClothing
+    slotTexture: suit
+    slotFlags: OUTERCLOTHING
+    slotGroup: MainHotbar
+    stripTime: 6
+    uiWindowPos: 1,0
+    strippingWindowPos: 1,0
+    displayName: Suit

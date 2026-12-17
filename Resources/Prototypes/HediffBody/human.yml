@@ -5,25 +5,32 @@
   components:
   - type: Sprite
     layers:
-    # the physical body parts
+    # body parts
     - map: [ "torso" ]
     - map: [ "head" ]
     - map: [ "left_arm" ]
-    - map: [ "left_hand" ]
     - map: [ "right_arm" ]
-    - map: [ "right_hand" ]
     - map: [ "left_leg" ]
-    - map: [ "left_foot" ]
     - map: [ "right_leg" ]
     - map: [ "right_foot" ]
+    - map: [ "left_foot" ]
     - map: [ "left_eye"]
     - map: [ "right_eye" ]
 
+    # clothing
+    - map: [ "jumpsuit" ]
+
+    # hands (hands must be rendered above jumpsuit)
+    - map: [ "left_hand" ]
+    - map: [ "right_hand" ]
+
+    # other
     - map: ["enum.HumanoidVisualLayers.Handcuffs"]
       color: "#ffffff"
       sprite: Objects/Misc/handcuffs.rsi
       state: body-overlay-2
       visible: false
+
   - type: Hands
     startingHands:
       hotbar1:

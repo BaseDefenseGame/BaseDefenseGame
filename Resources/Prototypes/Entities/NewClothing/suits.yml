@@ -1,0 +1,70 @@
+- type: entity
+  parent: Clothing
+  id: NCBasicClothes
+  name: Basic Clothes
+  description: A basic gray jumpsuit and shoes.
+  components:
+  - type: Sprite
+    sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
+    layers:
+    - state: icon
+      color: "#b3b3b3"
+    - state: trinkets-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#b3b3b3"
+      - state: trinkets-inhand-left
+      right:
+      - state: inhand-right
+        color: "#b3b3b3"
+      - state: trinkets-inhand-right
+  - type: Clothing
+    slots: [ innerclothing ]
+    clothingVisuals:
+      jumpsuit:
+      - sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
+        state: equipped-INNERCLOTHING
+        color: "#b3b3b3"
+      - sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
+        state: trinkets-equipped-INNERCLOTHING
+      - sprite: Clothing/Shoes/color.rsi
+        state: equipped-FEET
+        color: "#1d1d1d"
+      - sprite: Clothing/Shoes/color.rsi
+        state: soles-equipped-FEET
+
+- type: entity
+  parent: Clothing
+  id: NCSecurityClothes
+  name: Security Clothes
+  description: A dashing red jumpsuit with a (pratically cosmetic) helmet and boots.
+  components:
+  - type: Sprite
+    sprite: Clothing/Uniforms/Jumpsuits/Security/security.rsi 
+    state: icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#C12D30"
+        sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
+      - state: overlay-inhand-left
+      right:
+      - state: inhand-right
+        color: "#C12D30"
+        sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
+      - state: overlay-inhand-right
+  - type: Clothing
+    slots: [ innerclothing ]
+    clothingVisuals:
+      jumpsuit:
+      - sprite: Clothing/Uniforms/Jumpsuits/Security/security.rsi
+        state: equipped-INNERCLOTHING
+      - sprite: Clothing/Head/Helmets/security.rsi
+        state: equipped-HELMET
+      - sprite: Clothing/Shoes/Boots/combatboots.rsi
+        state: equipped-FEET
+      - sprite: Clothing/Belt/security.rsi
+        state: equipped-BELT
