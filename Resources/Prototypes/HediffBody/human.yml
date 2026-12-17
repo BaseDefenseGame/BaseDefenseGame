@@ -3,6 +3,19 @@
   id: HBMobHuman
   name: Human
   components:
+  - type: Sprite
+    layers:
+    # the physical body parts
+    - map: [ "torso" ]
+    - map: [ "head" ]
+    - map: [ "left_arm" ]
+    - map: [ "left_hand" ]
+    - map: [ "right_arm" ]
+    - map: [ "right_hand" ]
+    - map: [ "left_leg" ]
+    - map: [ "left_foot" ]
+    - map: [ "right_leg" ]
+    - map: [ "right_foot" ]
   - type: Hands
     startingHands:
       hotbar1:
@@ -20,6 +33,48 @@
   - type: ComplexInteraction
   - type: ContainerContainer
   - type: Appearance
+  - type: HBBodyVisualizer
+    bodyparts:
+    - name: torso
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: torso_m
+      defaultShading: skin_color
+    - name: head
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: head_m
+      defaultShading: skin_color
+    - name: left_arm
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: l_arm
+      defaultShading: skin_color
+    - name: left_hand
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: l_hand
+      defaultShading: skin_color
+    - name: right_arm
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: r_arm
+      defaultShading: skin_color
+    - name: right_hand
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: r_hand
+      defaultShading: skin_color
+    - name: left_leg
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: l_leg
+      defaultShading: skin_color
+    - name: left_foot
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: l_foot
+      defaultShading: skin_color
+    - name: right_leg
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: r_leg
+      defaultShading: skin_color
+    - name: right_foot
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: r_foot
+      defaultShading: skin_color
   - type: UserInterface
     interfaces:
       enum.StrippingUiKey.Key:
