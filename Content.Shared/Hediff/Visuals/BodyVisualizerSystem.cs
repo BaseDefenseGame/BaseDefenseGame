@@ -14,5 +14,6 @@ public abstract partial class BodyVisualizerSystem : EntitySystem
         if (CompOrNull<HBBodyVisualizerComponent>(entity) is not { } comp)
             return;
         comp.Shadings[key] = shade;
+        Dirty(entity, comp);
     }
 }
