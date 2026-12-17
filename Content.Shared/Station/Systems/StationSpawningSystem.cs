@@ -367,6 +367,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
             //_visualBody.ApplyProfileTo(entity.Value, profile);
             //_humanoidProfile.ApplyProfileTo(entity.Value, profile);
             _bodyVis.SetShading(entity.Value, "skin_color", profile.Appearance.SkinColor);
+            _bodyVis.SetShading(entity.Value, "eye_color", profile.Appearance.EyeColor);
             _metadata.SetEntityName(entity.Value, profile.Name);
 
             if (profile.FlavorText != "" && _configurationManager.GetCVar(CCVars.FlavorText))
