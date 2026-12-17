@@ -4,7 +4,7 @@ using Content.Shared.Hediff.Visuals;
 
 namespace Content.Client.Hediff.Visuals;
 
-public sealed partial class ClientBodyVisualizerSystem : EntitySystem
+public sealed partial class ClientBodyVisualizerSystem : BodyVisualizerSystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
 

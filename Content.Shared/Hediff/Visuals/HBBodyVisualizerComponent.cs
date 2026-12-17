@@ -1,5 +1,5 @@
-using System.Data.SqlTypes;
 using Robust.Shared.GameStates;
+using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
 
 namespace Content.Shared.Hediff.Visuals;
@@ -32,7 +32,7 @@ public sealed partial class HBBodyVisualizerComponent : Component
 /// <summary>
 /// A body part in the body plan.
 /// </summary>
-[DataDefinition]
+[DataDefinition, Serializable, NetSerializable]
 public sealed partial class Bodypart
 {
     /// <summary>
