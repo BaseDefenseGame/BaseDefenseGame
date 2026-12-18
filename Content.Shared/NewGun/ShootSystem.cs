@@ -1,8 +1,8 @@
-using Content.Shared._ES.NewGun.Fetch;
+using Content.Shared.NewGun.Fetch;
 using Robust.Shared.Map;
 using Robust.Shared.Timing;
 
-namespace Content.Shared._ES.NewGun;
+namespace Content.Shared.NewGun;
 
 /// <summary>
 /// Handles guns shooting when their triggers are held.

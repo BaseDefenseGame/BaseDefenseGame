@@ -1,7 +1,7 @@
 using Content.Shared.Physics;
 using Robust.Shared.GameStates;
 
-namespace Content.Shared._ES.NewGun.Hitscan;
+namespace Content.Shared.NewGun.Hitscan;
 
 /// <summary>
 /// This gun shoots hitscans.

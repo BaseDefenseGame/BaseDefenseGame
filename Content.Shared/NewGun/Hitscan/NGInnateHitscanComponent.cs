@@ -1,7 +1,7 @@
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared._ES.NewGun.Hitscan;
+namespace Content.Shared.NewGun.Hitscan;
 
 /// <summary>
 /// The prototype for the hitscan this gun shoots is provided directly by this component.

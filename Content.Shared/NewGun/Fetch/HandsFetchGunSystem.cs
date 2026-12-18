@@ -1,7 +1,7 @@
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 
-namespace Content.Shared._ES.NewGun.Fetch;
+namespace Content.Shared.NewGun.Fetch;
 
 /// <summary>
 /// Second priority for finding a gun, after innate guns (entities which ARE guns).

@@ -1,8 +1,8 @@
-using Content.Shared._ES.NewGun;
-using Content.Shared._ES.NewGun.Hitscan;
+using Content.Shared.NewGun;
+using Content.Shared.NewGun.Hitscan;
 using Robust.Shared.Map;
 
-namespace Content.Server._ES.NewGun;
+namespace Content.Server.NewGun;
 
 public sealed partial class ServerHitscanSystem : HitscanSystem
 {

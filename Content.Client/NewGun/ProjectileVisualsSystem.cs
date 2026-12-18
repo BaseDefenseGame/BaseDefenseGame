@@ -1,10 +1,10 @@
-using Content.Shared._ES.NewGun.Hitscan;
+using Content.Shared.NewGun.Hitscan;
 using Robust.Client.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
-namespace Content.Client._ES.NewGun;
+namespace Content.Client.NewGun;
 
 /// <summary>
 /// Spawns projectile visuals and updates them every frame.

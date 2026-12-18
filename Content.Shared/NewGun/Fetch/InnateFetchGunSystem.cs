@@ -1,4 +1,4 @@
-namespace Content.Shared._ES.NewGun.Fetch;
+namespace Content.Shared.NewGun.Fetch;
 
 /// <summary>
 /// First priority for finding the gun. Check if the entity itself IS the gun.

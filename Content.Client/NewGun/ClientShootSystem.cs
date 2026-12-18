@@ -1,5 +1,5 @@
-using Content.Shared._ES.NewGun;
-using Content.Shared._ES.NewGun.Fetch;
+using Content.Shared.NewGun;
+using Content.Shared.NewGun.Fetch;
 using Content.Shared.CombatMode;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -9,7 +9,7 @@ using Robust.Shared.Input;
 using Robust.Shared.Map;
 using Robust.Shared.Timing;
 
-namespace Content.Client._ES.NewGun;
+namespace Content.Client.NewGun;
 
 /// <summary>
 /// As far as the server is concerned, all guns are semi-automatic and they shoot when the client decides to pull the trigger.

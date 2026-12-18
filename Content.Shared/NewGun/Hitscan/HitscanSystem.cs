@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Numerics;
-using Content.Shared._ES.NewGun.Fetch;
+using Content.Shared.NewGun.Fetch;
 using Content.Shared.Physics;
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
@@ -10,7 +10,7 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
-namespace Content.Shared._ES.NewGun.Hitscan;
+namespace Content.Shared.NewGun.Hitscan;
 
 public abstract partial class HitscanSystem : EntitySystem
 {
