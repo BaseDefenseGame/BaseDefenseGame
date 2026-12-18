@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Content.Shared._ES.NewGun.Hitscan;
+namespace Content.Shared.NewGun.Hitscan;
 
 /// <summary>
 /// This component is for an entity which is used to visually show the result of a hitscan.

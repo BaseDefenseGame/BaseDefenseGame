@@ -2,7 +2,7 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
-namespace Content.Shared._ES.NewGun;
+namespace Content.Shared.NewGun;
 
 /// <summary>
 /// The most high level aspect of a gun. Tracks the trigger being pulled and released.

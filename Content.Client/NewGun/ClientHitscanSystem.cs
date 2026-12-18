@@ -1,9 +1,9 @@
-using Content.Shared._ES.NewGun;
-using Content.Shared._ES.NewGun.Hitscan;
+using Content.Shared.NewGun;
+using Content.Shared.NewGun.Hitscan;
 using Robust.Shared.Map;
 using Robust.Shared.Timing;
 
-namespace Content.Client._ES.NewGun;
+namespace Content.Client.NewGun;
 
 /// <summary>
 /// Client-side system that listens to <see cref="PullTriggerEvent"/> on a <see cref="NGHitscanGunComponent"/> and performs a hitscan shoot.

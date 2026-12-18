@@ -1,6 +1,6 @@
 using Robust.Shared.Map;
 
-namespace Content.Shared._ES.NewGun.Fetch;
+namespace Content.Shared.NewGun.Fetch;
 
 /// <summary>
 /// Handles guns shooting when their triggers are held.

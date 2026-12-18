@@ -1,4 +1,4 @@
-namespace Content.Client._ES.NewGun;
+namespace Content.Client.NewGun;
 
 /// <summary>
 /// Client-side component that tracks if the shoot button has already been clicked for semi-automatic fire.

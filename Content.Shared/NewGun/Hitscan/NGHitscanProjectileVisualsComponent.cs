@@ -1,7 +1,7 @@
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared._ES.NewGun.Hitscan;
+namespace Content.Shared.NewGun.Hitscan;
 
 /// <summary>
 /// This hitscan entity spawns a projectile visuals entity on the client.

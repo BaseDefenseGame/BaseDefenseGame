@@ -5,7 +5,7 @@
   description: A simple 9mm handgun.
   components:
   - type: Sprite
-    sprite: _ES/Objects/Weapons/Guns/9mm.rsi
+    sprite: Objects/Weapons/Guns/mk58.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -26,7 +26,6 @@
     slots:
     - Belt
   - type: Appearance
-  - type: ESCrosshairProvider
   - type: NGGun
     firerate: 1
     semiAutomatic: true
