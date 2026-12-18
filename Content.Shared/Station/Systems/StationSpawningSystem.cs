@@ -7,6 +7,7 @@ using Content.Shared.Clothing;
 using Content.Shared.DetailExaminable;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Hediff.Visuals;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.IdentityManagement;
@@ -46,6 +47,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
     [Dependency] private SharedAccessSystem _accessSystem = default!;
     [Dependency] private SharedIdCardSystem _cardSystem = default!;
     [Dependency] private SharedPdaSystem _pdaSystem = default!;
+    [Dependency] private BodyVisualizerSystem _bodyVis = default!;
 
     [Dependency] private EntityQuery<HandsComponent> _handsQuery;
     [Dependency] private EntityQuery<InventoryComponent> _inventoryQuery;
@@ -364,6 +366,8 @@ public sealed partial class StationSpawningSystem : EntitySystem
         {
             //_visualBody.ApplyProfileTo(entity.Value, profile);
             //_humanoidProfile.ApplyProfileTo(entity.Value, profile);
+            _bodyVis.SetShading(entity.Value, "skin_color", profile.Appearance.SkinColor);
+            _bodyVis.SetShading(entity.Value, "eye_color", profile.Appearance.EyeColor);
             _metadata.SetEntityName(entity.Value, profile.Name);
 
             if (profile.FlavorText != "" && _configurationManager.GetCVar(CCVars.FlavorText))

@@ -1,8 +1,36 @@
 - type: entity
-  parent: BaseSpeciesMobOrganic
+  parent: BaseSpeciesMob
   id: HBMobHuman
   name: Human
   components:
+  - type: Sprite
+    layers:
+    # body parts
+    - map: [ "torso" ]
+    - map: [ "head" ]
+    - map: [ "left_arm" ]
+    - map: [ "right_arm" ]
+    - map: [ "left_leg" ]
+    - map: [ "right_leg" ]
+    - map: [ "right_foot" ]
+    - map: [ "left_foot" ]
+    - map: [ "left_eye"]
+    - map: [ "right_eye" ]
+
+    # clothing
+    - map: [ "jumpsuit" ]
+
+    # hands (hands must be rendered above jumpsuit)
+    - map: [ "left_hand" ]
+    - map: [ "right_hand" ]
+
+    # other
+    - map: ["enum.HumanoidVisualLayers.Handcuffs"]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+
   - type: Hands
     startingHands:
       hotbar1:
@@ -20,6 +48,56 @@
   - type: ComplexInteraction
   - type: ContainerContainer
   - type: Appearance
+  - type: HBBodyVisualizer
+    bodyparts:
+    - name: torso
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: torso_m
+      defaultShadingKey: skin_color
+    - name: head
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: head_m
+      defaultShadingKey: skin_color
+    - name: left_arm
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: l_arm
+      defaultShadingKey: skin_color
+    - name: left_hand
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: l_hand
+      defaultShadingKey: skin_color
+    - name: right_arm
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: r_arm
+      defaultShadingKey: skin_color
+    - name: right_hand
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: r_hand
+      defaultShadingKey: skin_color
+    - name: left_leg
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: l_leg
+      defaultShadingKey: skin_color
+    - name: left_foot
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: l_foot
+      defaultShadingKey: skin_color
+    - name: right_leg
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: r_leg
+      defaultShadingKey: skin_color
+    - name: right_foot
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: r_foot
+      defaultShadingKey: skin_color
+    - name: left_eye
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: eyelid-left
+      defaultShadingKey: eye_color
+    - name: right_eye
+      defaultSprite: Mobs/Species/Human/parts.rsi
+      defaultState: eyelid-right
+      defaultShadingKey: eye_color
   - type: UserInterface
     interfaces:
       enum.StrippingUiKey.Key:
