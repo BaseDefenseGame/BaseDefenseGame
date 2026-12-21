@@ -27,7 +27,7 @@
     - Belt
   - type: Appearance
   - type: NGGun
-    firerate: 1
+    firerate: 2.5
     semiAutomatic: true
     defaultGunshot:
       path: /Audio/Weapons/Guns/Gunshots/pistol.ogg
