@@ -4,6 +4,7 @@ using Robust.Client.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Robust.Shared.Analyzers;
 
 namespace Content.Client.NewGun;
 
@@ -51,7 +52,7 @@ public sealed partial class ClientProjectileVisualsSystem : ProjectileVisualsSys
         SpawnProjectileVisual(entity.Comp.Proto, args.From, args.To);
     }
 
-    [SubscribeLocalEvent]
+    [SubscribeNetworkEvent]
     private void OnSummonProjectileVisuals(SummonProjectileVisualsMessage msg, EntitySessionEventArgs args)
     {
         SpawnProjectileVisual(msg.Proto, msg.From, msg.To);
