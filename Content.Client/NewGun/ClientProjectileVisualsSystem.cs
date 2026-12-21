@@ -1,4 +1,5 @@
 using Content.Shared.NewGun.Hitscan;
+using Content.Shared.NewGun;
 using Robust.Client.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -9,7 +10,7 @@ namespace Content.Client.NewGun;
 /// <summary>
 /// Spawns projectile visuals and updates them every frame.
 /// </summary>
-public sealed partial class ProjectileVisualsSystem : EntitySystem
+public sealed partial class ClientProjectileVisualsSystem : ProjectileVisualsSystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private TransformSystem _transform = default!;
