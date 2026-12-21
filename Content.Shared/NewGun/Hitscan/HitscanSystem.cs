@@ -108,7 +108,7 @@ public abstract partial class HitscanSystem : EntitySystem
             RaiseLocalEvent(hitscan, ref ev1);
         }
 
-        var ev2 = new HitscanEvent(from, target, user);
+        var ev2 = new HitscanEvent(from, target, maybeVictim, user);
         RaiseLocalEvent(hitscan, ref ev2);
 
         Del(hitscan);
@@ -136,10 +136,11 @@ public record struct GetHitscanEvent(EntProtoId<NGHitscanComponent>? Proto = nul
 public record struct HitscanHitEvent(EntityUid Victim);
 
 /// <summary>
-/// 
+/// Always raised on the hitscan when it is shot.
 /// </summary>
+/// <param name="Victim">An optionl parameter for the victim entity, if it exists. When spawning visuals prefer this entity's current position over the <paramref name="To"/> param </param>
 [ByRefEvent]
-public record struct HitscanEvent(MapCoordinates From, MapCoordinates To, EntityUid User);
+public record struct HitscanEvent(MapCoordinates From, MapCoordinates To, EntityUid? Victim, EntityUid User);
 
 /// <summary>
 /// This message is raised when a client wants to shoot a hitscan.

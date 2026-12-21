@@ -9,9 +9,10 @@ namespace Content.Shared.NewGun;
 public abstract partial class ProjectileVisualsSystem : EntitySystem;
 
 [Serializable, NetSerializable]
-public sealed partial class SummonProjectileVisualsMessage(MapCoordinates from, MapCoordinates to, EntProtoId<NGProjectileVisualsComponent> proto) : EntityEventArgs
+public sealed partial class SummonProjectileVisualsMessage(MapCoordinates from, MapCoordinates to, NetEntity? victim, EntProtoId<NGProjectileVisualsComponent> proto) : EntityEventArgs
 {
     public MapCoordinates From = from;
     public MapCoordinates To = to;
+    public NetEntity? Victim = victim;
     public EntProtoId<NGProjectileVisualsComponent> Proto = proto;
 }

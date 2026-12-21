@@ -1,3 +1,4 @@
+using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
@@ -37,4 +38,7 @@ public sealed partial class NGGunComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool PrimaryUseKey = true;
+
+    [DataField, AutoNetworkedField]
+    public SoundSpecifier? DefaultGunshot;
 }

@@ -9,6 +9,6 @@ public sealed partial class ServerProjectileVisualsSystem : ProjectileVisualsSys
     [SubscribeLocalEvent]
     private void OnHitscan(Entity<NGHitscanProjectileVisualsComponent> ent, ref HitscanEvent args)
     {
-        RaiseNetworkEvent(new SummonProjectileVisualsMessage(args.From, args.To, ent.Comp.Proto), Filter.PvsExcept(args.User));
+        RaiseNetworkEvent(new SummonProjectileVisualsMessage(args.From, args.To, GetNetEntity(args.Victim), ent.Comp.Proto), Filter.PvsExcept(args.User));
     }
 }

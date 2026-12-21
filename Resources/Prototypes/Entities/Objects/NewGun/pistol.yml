@@ -29,6 +29,10 @@
   - type: NGGun
     firerate: 1
     semiAutomatic: true
+    defaultGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+      params:
+        variation: 0.075
   - type: NGHitscanGun
   - type: NGInnateHitscan
     proto: NGRaycast9mm
