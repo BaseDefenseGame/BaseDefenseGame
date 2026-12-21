@@ -1,4 +1,6 @@
 using Content.Shared.NewGun.Fetch;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Timing;
 
@@ -11,6 +13,7 @@ public sealed partial class ShootSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private FetchGunSystem _fetch = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     /// <summary>
     /// Is this gun currently affected by shoot delay?
@@ -67,8 +70,11 @@ public sealed partial class ShootSystem : EntitySystem
     public void AfterShoot(Entity<NGGunComponent> gun, EntityUid user)
     {
         SetShootDelay(gun);
-        var ev = new AfterShootEvent(user);
+        var ev = new AfterShootEvent(user, gun.Comp.DefaultGunshot);
         RaiseLocalEvent(gun, ref ev);
+
+        if (ev.Gunshot is { } gunshot)
+            _audio.PlayPredicted(gunshot, Transform(user).Coordinates, user);
     }
 }
 
@@ -88,4 +94,4 @@ public record struct AttemptUserShootEvent(EntityUid Gun, bool Cancelled = false
 /// Raised on a gun after its been shot.
 /// </summary>
 [ByRefEvent]
-public record struct AfterShootEvent(EntityUid User);
+public record struct AfterShootEvent(EntityUid User, SoundSpecifier? Gunshot);

@@ -55,6 +55,9 @@ public sealed partial class ClientProjectileVisualsSystem : ProjectileVisualsSys
     [SubscribeNetworkEvent]
     private void OnSummonProjectileVisuals(SummonProjectileVisualsMessage msg, EntitySessionEventArgs args)
     {
-        SpawnProjectileVisual(msg.Proto, msg.From, msg.To);
+        var destination = msg.To;
+        if (GetEntity(msg.Victim) is { } victim)
+            destination = _transform.ToMapCoordinates(Transform(victim).Coordinates);
+        SpawnProjectileVisual(msg.Proto, msg.From, destination);
     }
 }
