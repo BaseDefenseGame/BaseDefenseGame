@@ -50,4 +50,10 @@ public sealed partial class ClientProjectileVisualsSystem : ProjectileVisualsSys
     {
         SpawnProjectileVisual(entity.Comp.Proto, args.From, args.To);
     }
+
+    [SubscribeLocalEvent]
+    private void OnSummonProjectileVisuals(SummonProjectileVisualsMessage msg, EntitySessionEventArgs args)
+    {
+        SpawnProjectileVisual(msg.Proto, msg.From, msg.To);
+    }
 }
