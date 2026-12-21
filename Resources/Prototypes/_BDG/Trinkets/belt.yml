@@ -1,0 +1,64 @@
+- type: entity
+  name: toolbelt
+  parent: BaseItem
+  id: TrinketToolbelt
+  description: A belt filled with useful tools for fixing or breaking.
+  components:
+  - type: Sprite
+    sprite: Clothing/Belt/belt_overlay.rsi
+    layers:
+    - sprite: Clothing/Belt/utility.rsi
+      state: icon
+    - state: crowbar
+    - state: multitool
+    - state: screwdriver_nuke
+    - state: screwdriver
+    - state: wrench
+    - state: cutters_red
+  - type: Clothing
+    slots: [ belt ]
+    sprite: Clothing/Belt/utility.rsi
+  - type: ExtraHandsEquipment
+    hands:
+      toolbelt1:
+        location: Left
+      toolbelt2:
+        location: Left
+      toolbelt3:
+        location: Left
+      toolbelt4:
+        location: Left
+      toolbelt5:
+        location: Left
+      toolbelt6:
+        location: Left
+  - type: ContainerContainer
+    containers:
+      toolbelt1: !type:ContainerSlot
+      toolbelt2: !type:ContainerSlot
+      toolbelt3: !type:ContainerSlot
+      toolbelt4: !type:ContainerSlot
+      toolbelt5: !type:ContainerSlot
+      toolbelt6: !type:ContainerSlot
+  - type: EntityTableContainerFill
+    containers:
+      toolbelt1: 
+        id: CrowbarYellow
+      toolbelt2:
+        id: Wrench
+      toolbelt3:
+        id: Wirecutter
+      toolbelt4:
+        id: Welder
+      toolbelt5:
+        id: Welder
+      toolbelt6:
+        id: Multitool
+  - type: ExtraHandsWithItems
+    lookup:
+      toolbelt1: toolbelt1
+      toolbelt2: toolbelt2
+      toolbelt3: toolbelt3
+      toolbelt4: toolbelt4
+      toolbelt5: toolbelt5
+      toolbelt6: toolbelt6

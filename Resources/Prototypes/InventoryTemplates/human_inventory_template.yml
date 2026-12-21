@@ -5,7 +5,7 @@
     slotTexture: uniform
     slotFlags: INNERCLOTHING
     slotGroup: MainHotbar
-    stripTime: 6
+    stripTime: 3
     uiWindowPos: 0,0
     strippingWindowPos: 0,0
     displayName: Clothing
@@ -13,7 +13,25 @@
     slotTexture: suit
     slotFlags: OUTERCLOTHING
     slotGroup: MainHotbar
-    stripTime: 6
+    stripTime: 3
     uiWindowPos: 1,0
     strippingWindowPos: 1,0
     displayName: Suit
+  - name: trinket1
+    slotTexture: belt
+    fullTextureName: template_small
+    slotFlags: BELT
+    slotGroup: MainHotbar
+    stripTime: 4
+    uiWindowPos: 2,0
+    strippingWindowPos: 2,0
+    displayName: Trinket 1
+  - name: trinket2
+    slotTexture: belt
+    fullTextureName: template_small
+    slotFlags: BELT
+    slotGroup: MainHotbar
+    stripTime: 4
+    uiWindowPos: 3,0
+    strippingWindowPos: 3,0
+    displayName: Trinket 2

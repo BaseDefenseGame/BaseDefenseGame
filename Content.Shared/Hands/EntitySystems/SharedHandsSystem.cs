@@ -561,6 +561,13 @@ public abstract partial class SharedHandsSystem
         return true;
     }
 
+    public void SetActiveHand(Entity<HandsComponent?> ent, int index)
+    {
+        if (ent.Comp is not { } comp)
+            return;
+        SetActiveHand(ent.AsNullable(), comp.SortedHands[index]);
+    }
+
     /// <summary>
     ///     Cycles the currently active hand.
     /// </summary>

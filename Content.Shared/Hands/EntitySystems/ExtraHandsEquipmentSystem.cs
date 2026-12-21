@@ -30,6 +30,8 @@ public sealed partial class ExtraHandsEquipmentSystem : EntitySystem
             // add the NetEntity id to the container name to prevent multiple items with this component from conflicting
             var handId = $"{GetNetEntity(ent.Owner).Id}-{handName}";
             _hands.AddHand((args.EquipTarget, handsComp), handId, hand.Location);
+            var ev = new ExtraHandAddedEvent(args.EquipTarget, handId, handName);
+            RaiseLocalEvent(ent, ref ev);
         }
     }
 
@@ -45,7 +47,21 @@ public sealed partial class ExtraHandsEquipmentSystem : EntitySystem
         {
             // add the NetEntity id to the container name to prevent multiple items with this component from conflicting
             var handId = $"{GetNetEntity(ent.Owner).Id}-{handName}";
+            var ev = new ExtraHandAddedEvent(args.EquipTarget, handId, handName);
+            RaiseLocalEvent(ent, ref ev);
             _hands.RemoveHand((args.EquipTarget, handsComp), handId);
         }
     }
 }
+
+/// <summary>
+/// Raised on equipment that grants extra hands after the extra hands are added.
+/// </summary>
+[ByRefEvent]
+public record struct ExtraHandAddedEvent(EntityUid HandOwner, string HandId, string OriginalHandId);
+
+/// <summary>
+/// Raised on equipment that grants extra hands just before the extra hands are lost.
+/// </summary>
+[ByRefEvent]
+public record struct ExtraHandRemovedEvent(EntityUid HandOwner, string HandId, string OriginalHandId);

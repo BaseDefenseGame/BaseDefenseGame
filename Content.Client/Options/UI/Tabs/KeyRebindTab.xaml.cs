@@ -195,13 +195,11 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.RotateStoredItem);
             AddButton(ContentKeyFunctions.SaveItemLocation);
 
-            AddHeader("ui-options-header-swap-hotbar");
-            AddButton(ContentKeyFunctions.SelectHotbar1);
-            AddButton(ContentKeyFunctions.SelectHotbar2);
-            AddButton(ContentKeyFunctions.SelectHotbar3);
-            AddButton(ContentKeyFunctions.SelectHotbar4);
-            AddButton(ContentKeyFunctions.SelectHotbar5);
-            AddButton(ContentKeyFunctions.SelectHotbar6);
+            AddHeader("ui-options-header-select-hotbar");
+            foreach (var key in ContentKeyFunctions.SelectHotbarKeys)
+            {
+                AddButton(key);
+            }
 
             AddHeader("ui-options-header-interaction-adv");
             AddButton(ContentKeyFunctions.SmartEquipBackpack);

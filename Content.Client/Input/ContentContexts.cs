@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.Input;
 using Robust.Shared.Input;
 
@@ -79,12 +80,6 @@ namespace Content.Client.Input
                 EngineKeyFunctions.Walk,
                 // ContentKeyFunctions.SwapHands,
                 // ContentKeyFunctions.SwapHandsReverse,
-                ContentKeyFunctions.SelectHotbar1,
-                ContentKeyFunctions.SelectHotbar2,
-                ContentKeyFunctions.SelectHotbar3,
-                ContentKeyFunctions.SelectHotbar4,
-                ContentKeyFunctions.SelectHotbar5,
-                ContentKeyFunctions.SelectHotbar6,
                 ContentKeyFunctions.Drop,
                 ContentKeyFunctions.UseItemInHand,
                 ContentKeyFunctions.AltUseItemInHand,
@@ -116,7 +111,7 @@ namespace Content.Client.Input
                 ContentKeyFunctions.Arcade3
             ];
 
-            foreach (var keyFunction in sharedKeyFunctions)
+            foreach (var keyFunction in sharedKeyFunctions.Concat(ContentKeyFunctions.SelectHotbarKeys))
             {
                 human.AddFunction(keyFunction);
                 aghost.AddFunction(keyFunction);

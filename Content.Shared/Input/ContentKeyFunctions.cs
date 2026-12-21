@@ -46,6 +46,26 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction SelectHotbar4 = "SelectHotbar4";
         public static readonly BoundKeyFunction SelectHotbar5 = "SelectHotbar5";
         public static readonly BoundKeyFunction SelectHotbar6 = "SelectHotbar6";
+        public static readonly BoundKeyFunction SelectHotbar7 = "SelectHotbar7";
+        public static readonly BoundKeyFunction SelectHotbar8 = "SelectHotbar8";
+        public static readonly BoundKeyFunction SelectHotbar9 = "SelectHotbar9";
+        public static readonly BoundKeyFunction SelectHotbar0 = "SelectHotbar0";
+        public static readonly BoundKeyFunction SelectHotbarShift1 = "SelectHotbarShift1";
+        public static readonly BoundKeyFunction SelectHotbarShift2 = "SelectHotbarShift2";
+        public static readonly BoundKeyFunction SelectHotbarShift3 = "SelectHotbarShift3";
+        public static readonly BoundKeyFunction SelectHotbarShift4 = "SelectHotbarShift4";
+        public static readonly BoundKeyFunction SelectHotbarShift5 = "SelectHotbarShift5";
+        public static readonly BoundKeyFunction SelectHotbarShift6 = "SelectHotbarShift6";
+        public static readonly BoundKeyFunction SelectHotbarShift7 = "SelectHotbarShift7";
+        public static readonly BoundKeyFunction SelectHotbarShift8 = "SelectHotbarShift8";
+        public static readonly BoundKeyFunction SelectHotbarShift9 = "SelectHotbarShift9";
+        public static readonly BoundKeyFunction SelectHotbarShift0 = "SelectHotbarShift0";
+
+        public static BoundKeyFunction[] SelectHotbarKeys => [
+            SelectHotbar1, SelectHotbar2, SelectHotbar3, SelectHotbar4, SelectHotbar5, SelectHotbar6, SelectHotbar7, SelectHotbar8, SelectHotbar9, SelectHotbar0,
+            SelectHotbarShift1, SelectHotbarShift2, SelectHotbarShift3, SelectHotbarShift4, SelectHotbarShift5, SelectHotbarShift6, SelectHotbarShift7, SelectHotbarShift8, SelectHotbarShift9, SelectHotbarShift0,
+        ];
+
         public static readonly BoundKeyFunction MoveStoredItem = "MoveStoredItem";
         public static readonly BoundKeyFunction RotateStoredItem = "RotateStoredItem";
         public static readonly BoundKeyFunction SaveItemLocation = "SaveItemLocation";

@@ -19,12 +19,12 @@ public abstract partial class HotbarSystem : EntitySystem
     {
         if (args.SenderSession.AttachedEntity is not { } user)
             return;
-        _hands.SetActiveHand(user, msg.HandId);
+        _hands.SetActiveHand(user, msg.Index);
     }
 }
 
 [Serializable, NetSerializable]
-public sealed partial class SelectHotbarMessage(string handId) : EntityEventArgs
+public sealed partial class SelectHotbarMessage(int index) : EntityEventArgs
 {
-    public string HandId = handId;
+    public int Index = index;
 }

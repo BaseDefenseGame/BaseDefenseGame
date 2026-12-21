@@ -565,46 +565,97 @@ binds:
 - function: SelectHotbar6
   type: State
   key: Num6
-- function: Hotbar0
+- function: SelectHotbar7
+  type: State
+  key: Num7
+- function: SelectHotbar8
+  type: State
+  key: Num8
+- function: SelectHotbar9
+  type: State
+  key: Num9
+- function: SelectHotbar0
   type: State
   key: Num0
-  mod1: Shift
-- function: Hotbar1
+- function: SelectHotbarShift1
   type: State
   key: Num1
   mod1: Shift
-- function: Hotbar2
+- function: SelectHotbarShift2
   type: State
   key: Num2
   mod1: Shift
-- function: Hotbar3
+- function: SelectHotbarShift3
   type: State
   key: Num3
   mod1: Shift
-- function: Hotbar4
+- function: SelectHotbarShift4
   type: State
   key: Num4
-  mod1: Shift
-- function: Hotbar5
+- function: SelectHotbarShift5
   type: State
   key: Num5
   mod1: Shift
-- function: Hotbar6
+- function: SelectHotbarShift6
   type: State
   key: Num6
   mod1: Shift
-- function: Hotbar7
+- function: SelectHotbarShift7
   type: State
   key: Num7
   mod1: Shift
-- function: Hotbar8
+- function: SelectHotbarShift8
   type: State
   key: Num8
   mod1: Shift
-- function: Hotbar9
+- function: SelectHotbarShift9
   type: State
   key: Num9
   mod1: Shift
+- function: SelectHotbarShift0
+  type: State
+  key: Num0
+  mod1: Shift
+# - function: Hotbar0
+#   type: State
+#   key: Num0
+#   mod1: Shift
+# - function: Hotbar1
+#   type: State
+#   key: Num1
+#   mod1: Shift
+# - function: Hotbar2
+#   type: State
+#   key: Num2
+#   mod1: Shift
+# - function: Hotbar3
+#   type: State
+#   key: Num3
+#   mod1: Shift
+# - function: Hotbar4
+#   type: State
+#   key: Num4
+#   mod1: Shift
+# - function: Hotbar5
+#   type: State
+#   key: Num5
+#   mod1: Shift
+# - function: Hotbar6
+#   type: State
+#   key: Num6
+#   mod1: Shift
+# - function: Hotbar7
+#   type: State
+#   key: Num7
+#   mod1: Shift
+# - function: Hotbar8
+#   type: State
+#   key: Num8
+#   mod1: Shift
+# - function: Hotbar9
+#   type: State
+#   key: Num9
+#   mod1: Shift
 # - function: HotbarShift0
 #   type: State
 #   key: Num0

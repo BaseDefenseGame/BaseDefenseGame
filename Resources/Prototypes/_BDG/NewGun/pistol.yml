@@ -20,11 +20,6 @@
   - type: Tag
     tags:
     - Sidearm
-  - type: Clothing
-    sprite: Objects/Weapons/Guns/Pistols/viper.rsi
-    quickEquip: false
-    slots:
-    - Belt
   - type: Appearance
   - type: NGGun
     firerate: 2.5
