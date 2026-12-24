@@ -565,18 +565,6 @@ binds:
 - function: SelectHotbar6
   type: State
   key: Num6
-- function: SelectHotbar7
-  type: State
-  key: Num7
-- function: SelectHotbar8
-  type: State
-  key: Num8
-- function: SelectHotbar9
-  type: State
-  key: Num9
-- function: SelectHotbar0
-  type: State
-  key: Num0
 - function: SelectHotbarShift1
   type: State
   key: Num1
@@ -599,22 +587,6 @@ binds:
 - function: SelectHotbarShift6
   type: State
   key: Num6
-  mod1: Shift
-- function: SelectHotbarShift7
-  type: State
-  key: Num7
-  mod1: Shift
-- function: SelectHotbarShift8
-  type: State
-  key: Num8
-  mod1: Shift
-- function: SelectHotbarShift9
-  type: State
-  key: Num9
-  mod1: Shift
-- function: SelectHotbarShift0
-  type: State
-  key: Num0
   mod1: Shift
 # - function: Hotbar0
 #   type: State
