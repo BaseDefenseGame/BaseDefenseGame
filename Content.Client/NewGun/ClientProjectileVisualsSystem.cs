@@ -39,10 +39,18 @@ public sealed partial class ClientProjectileVisualsSystem : ProjectileVisualsSys
         var query = EntityQueryEnumerator<NGProjectileVisualsComponent>();
         while (query.MoveNext(out var uid, out var visualsComp))
         {
-            _transform.SetWorldPosition(uid, _transform.GetWorldPosition(uid) + visualsComp.Direction * visualsComp.Speed * frameTime);
-            visualsComp.DistanceRemaining -= visualsComp.Speed * frameTime;
+            var distance = visualsComp.Speed * frameTime;
+            if (distance > visualsComp.DistanceRemaining)
+                distance = visualsComp.DistanceRemaining;
+            _transform.SetWorldPosition(uid, _transform.GetWorldPosition(uid) + visualsComp.Direction * distance);
+            visualsComp.DistanceRemaining -= distance;
+
             if (visualsComp.DistanceRemaining <= 0)
+            {
+                if (visualsComp.EffectProto is { } effect)
+                    SpawnAtPosition(effect, Transform(uid).Coordinates);
                 QueueDel(uid);
+            }
         }
     }
 

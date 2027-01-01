@@ -12,3 +12,4 @@
       shader: unshaded
   - type: NGProjectileVisuals
     speed: 20
+    effectProto: BulletImpactEffect
