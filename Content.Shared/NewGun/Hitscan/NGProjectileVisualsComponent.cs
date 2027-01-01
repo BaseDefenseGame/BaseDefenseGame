@@ -1,4 +1,5 @@
 using System.Numerics;
+using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.NewGun.Hitscan;
@@ -30,9 +31,21 @@ public sealed partial class NGProjectileVisualsComponent : Component
     public float DistanceRemaining;
 
     /// <summary>
-    /// An effect to be spawned when the visual impact despawns.
+    /// The hypothetical victim of the projectile. They will play the hitsound.
     /// </summary>
+    [DataField]
+    public EntityUid? Victim;
 
-    [DataField(required: true)]
-    public EntProtoId? EffectProto;
+    /// <summary>
+    /// An effect to be spawned when the visual despawns upon simulating hitting a victim.
+    /// </summary>
+    [DataField]
+    public EntProtoId? ImpactEffectProto;
+
+    /// <summary>
+    /// The sound when the visual despawns upon simulating hitting a victim.
+    /// It can be overridden by the target entity with <see cref="NGProjectileImpactSoundComponent"/>.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? DefaultImpactSound;
 }

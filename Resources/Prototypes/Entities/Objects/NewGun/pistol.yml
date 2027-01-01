@@ -27,10 +27,10 @@
     - Belt
   - type: Appearance
   - type: NGGun
-    firerate: 2.5
+    firerate: 5
     semiAutomatic: true
     defaultGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
       params:
         variation: 0.075
   - type: NGHitscanGun

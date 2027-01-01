@@ -66,6 +66,8 @@
       Heat:
         collection:
           MeatLaserImpact
+  - type: NGProjectileImpactSound
+    impactSound: MeatBulletImpact
   - type: Reactive
     groups:
       Flammable: [ Touch ]

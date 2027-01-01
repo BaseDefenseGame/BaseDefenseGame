@@ -12,4 +12,6 @@
       shader: unshaded
   - type: NGProjectileVisuals
     speed: 20
-    effectProto: BulletImpactEffect
+    impactEffectProto: BulletImpactEffect
+    defaultImpactSound:
+      path: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
